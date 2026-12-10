@@ -1,0 +1,61 @@
+{
+  "demo": "brandstudio-mcp portable demo",
+  "runAt": "2026-12-10T18:49:00.074Z",
+  "node": "v26.13.1",
+  "commands": {
+    "setup": "cd brand && npm ci && npx playwright-core install chromium",
+    "demo": "node demo/run-demo.mjs",
+    "cli": "node cli.mjs render kits/northlight/specimens/linkedin-launch.json --out card.png",
+    "mcp": "node mcp-server.mjs   # stdio; or --http --port 8788",
+    "studio": "node studio/server.mjs"
+  },
+  "steps": [
+    {
+      "file": "01-linkedin-card.png",
+      "manifest": "01-linkedin-card.manifest.json",
+      "renderId": "r-861a111a8ab23df0",
+      "kit": "northlight",
+      "kitSha256": "512f75ed4b5ef77652f2352fe6b0748d17b12c7286747375b6659bc3e42707c4",
+      "format": "portrait",
+      "size": "1080x1350",
+      "briefSha256": "4512a0c5ed541d96e8949d5f4502351918d6377984621cc4f45d8444b26feb0f",
+      "outputSha256": "423ed37f099e047f71aa2079c57e02d48a096b8b88051291f61049f3c31bfe0c"
+    },
+    {
+      "file": "02-revised-copy.png",
+      "manifest": "02-revised-copy.manifest.json",
+      "renderId": "r-16d38de5231cea73",
+      "kit": "northlight",
+      "kitSha256": "512f75ed4b5ef77652f2352fe6b0748d17b12c7286747375b6659bc3e42707c4",
+      "format": "portrait",
+      "size": "1080x1350",
+      "briefSha256": "8ec11f4847bf4e31980ad25a267878e7e99599b2cf617c7187c856b93c1a58c0",
+      "outputSha256": "b5f6fe4153569358fca7a1a08c5580541d2861d1217cd8ef629878d90f9b7056"
+    },
+    {
+      "file": "03-second-brand.png",
+      "manifest": "03-second-brand.manifest.json",
+      "renderId": "r-261154252fa8c207",
+      "kit": "harborline",
+      "kitSha256": "eac9a3b2d78af714640be1739ed771a8f9c9cbb9526252228a93dc1ec58cb221",
+      "format": "portrait",
+      "size": "1080x1350",
+      "briefSha256": "8ec11f4847bf4e31980ad25a267878e7e99599b2cf617c7187c856b93c1a58c0",
+      "outputSha256": "155f6975ebd2c6828b639f313897c1c555b6ba01504206b64e8c675bb963421a"
+    }
+  ],
+  "sideBySide": {
+    "file": "side-by-side.png",
+    "sha256": "4efd7422058de9a17afd7e3f9a068aa4cdb7fb1e9e73384a022a068ae0bcf2e1",
+    "width": 3336,
+    "height": 1350
+  },
+  "observations": {
+    "sameBriefUnderTwoKits": true,
+    "differentOutput": true,
+    "kits": [
+      "northlight",
+      "harborline"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+== Brand Studio MCP demo ==
+node v26.13.1 · brand/ · output: brand/demo/output
+
+-- 0. onboarding: register the second brand from the bundled starter pack --
+kit init --from examples/byob-starter --id harborline → ok
+kit validate harborline → ok (0 diagnostics)
+
+connected. tools: get_brand_kit, get_example, list_assets, list_kits, list_templates, preview_kit, render_card, retrieve_artifact, select_kit, validate_brief, validate_kit
+
+→ list_kits({})
+← {"kits":"bridge-work:missing harborline:ready northlight:ready","activeKit":"northlight"}
+active kit: northlight
+
+-- 1. ask the MCP client for a LinkedIn card (portrait) from the default kit --
+
+→ get_example({"name":"linkedin-launch"})
+← {"kit":"northlight","brief":{"schemaVersion":"bw.brief/1","templateId":"editorial-card","format":"portrait","theme":"cream","kicker":"Product launch","headline":"Meet Northlight 2.0.","subhead":[{"text":"The field kit for "},{"text":"calm, reliable teams","emphasis":true},{"text":". Notes, maps and signals in one place."}],"footer":"Fictional demo · not for publication","assets":{"hero":["core.compass"],"corner":"core.badge"},"alt":"Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.","sample":true}}
+example brief: kicker="Product launch" headline="Meet Northlight 2.0." format=portrait assets={"hero":["core.compass"],"corner":"core.badge"}
+
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+
+→ render_card({brief…})
+← {"ok":true,"kit":"northlight","renderId":"r-861a111a8ab23df0","width":1080,"height":1350,"format":"portrait","alt":"Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.","sample":true,"expiresAt":"2026-12-11T18:48:56.727Z","outputSha256":"423ed37f099e047f71aa2079c57e02d48a096b8b88051291f61049f3c31bfe0c","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/01-linkedin-card.png (1080x1350, kit=northlight, sha256=423ed37f099e047f…) + manifest
+
+-- 2. revise the copy and render again (same kit, same assets) --
+
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+
+→ render_card({brief…})
+← {"ok":true,"kit":"northlight","renderId":"r-16d38de5231cea73","width":1080,"height":1350,"format":"portrait","alt":"Revised fictional launch card: a compass pictogram on a pale plate with a badge sticker. Headline: Built for teams in the field. Version 2.0 keeps notes, maps and signals in one calm place.","sample":true,"expiresAt":"2026-12-11T18:48:57.875Z","outputSha256":"b5f6fe4153569358fca7a1a08c5580541d2861d1217cd8ef629878d90f9b7056","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/02-revised-copy.png (1080x1350, kit=northlight, sha256=b5f6fe4153569358…) + manifest
+
+-- 3. select_kit("harborline") and render the SAME revised brief under the second brand --
+
+→ select_kit({"kitId":"harborline"})
+← {"ok":true,"activeKit":"harborline","name":"Harborline","kitSha256":"eac9a3b2d78af714640be1739ed771a8f9c9cbb9526252228a93dc1ec58cb221"}
+
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+
+→ render_card({brief…})
+← {"ok":true,"kit":"harborline","renderId":"r-261154252fa8c207","width":1080,"height":1350,"format":"portrait","alt":"Revised fictional launch card: a compass pictogram on a pale plate with a badge sticker. Headline: Built for teams in the field. Version 2.0 keeps notes, maps and signals in one calm place.","sample":true,"expiresAt":"2026-12-11T18:48:59.010Z","outputSha256":"155f6975ebd2c6828b639f313897c1c555b6ba01504206b64e8c675bb963421a","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/03-second-brand.png (1080x1350, kit=harborline, sha256=155f6975ebd2c682…) + manifest
+note: briefSha256 identical across 02 and 03? true · kit 02=northlight 03=harborline
+
+-- 4. compose the three PNGs side by side --
+side-by-side.png 3336×1350 · sha256 4efd7422058de9a17afd7e3f9a068aa4cdb7fb1e9e73384a022a068ae0bcf2e1
+
+== summary ==
+[
+  {
+    "file": "01-linkedin-card.png",
+    "manifest": "01-linkedin-card.manifest.json",
+    "renderId": "r-861a111a8ab23df0",
+    "kit": "northlight",
+    "kitSha256": "512f75ed4b5ef77652f2352fe6b0748d17b12c7286747375b6659bc3e42707c4",
+    "format": "portrait",
+    "size": "1080x1350",
+    "briefSha256": "4512a0c5ed541d96e8949d5f4502351918d6377984621cc4f45d8444b26feb0f",
+    "outputSha256": "423ed37f099e047f71aa2079c57e02d48a096b8b88051291f61049f3c31bfe0c"
+  },
+  {
+    "file": "02-revised-copy.png",
+    "manifest": "02-revised-copy.manifest.json",
+    "renderId": "r-16d38de5231cea73",
+    "kit": "northlight",
+    "kitSha256": "512f75ed4b5ef77652f2352fe6b0748d17b12c7286747375b6659bc3e42707c4",
+    "format": "portrait",
+    "size": "1080x1350",
+    "briefSha256": "8ec11f4847bf4e31980ad25a267878e7e99599b2cf617c7187c856b93c1a58c0",
+    "outputSha256": "b5f6fe4153569358fca7a1a08c5580541d2861d1217cd8ef629878d90f9b7056"
+  },
+  {
+    "file": "03-second-brand.png",
+    "manifest": "03-second-brand.manifest.json",
+    "renderId": "r-261154252fa8c207",
+    "kit": "harborline",
+    "kitSha256": "eac9a3b2d78af714640be1739ed771a8f9c9cbb9526252228a93dc1ec58cb221",
+    "format": "portrait",
+    "size": "1080x1350",
+    "briefSha256": "8ec11f4847bf4e31980ad25a267878e7e99599b2cf617c7187c856b93c1a58c0",
+    "outputSha256": "155f6975ebd2c6828b639f313897c1c555b6ba01504206b64e8c675bb963421a"
+  }
+]

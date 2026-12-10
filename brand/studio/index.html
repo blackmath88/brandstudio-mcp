@@ -57,7 +57,7 @@
 </style>
 </head>
 <body>
-<header><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Brand Studio</h1><small id="versions"></small></header>
+<header><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Brand Studio</h1><label style="margin:0"><select id="kit" aria-label="Brand kit"></select></label><small id="versions"></small></header>
 <main>
   <form id="f" autocomplete="off">
     <div class="row" style="margin-bottom:14px">
@@ -68,6 +68,7 @@
       <div class="seg" role="radiogroup">
         <label><input type="radio" name="format" value="landscape" checked><span>Link-Karte 1200×627</span></label>
         <label><input type="radio" name="format" value="portrait"><span>Feed 1080×1350</span></label>
+        <label><input type="radio" name="format" value="square"><span>Quadrat 1200×1200</span></label>
       </div>
     </fieldset>
     <label><span>Kicker <b class="count" data-for="kicker"></b></span><input type="text" id="kicker"></label>
@@ -95,7 +96,7 @@
 <script src="/check.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const FORMATS = { landscape: [1200, 627], portrait: [1080, 1350] };
+const FORMATS = { landscape: [1200, 627], portrait: [1080, 1350], square: [1200, 1200] };
 let kit, assets = [], brief = null, timer = null, seq = 0;
 const LIM = () => kit.limits.brief;
 
@@ -192,10 +193,17 @@ async function exportPng() {
   } finally { $('exportBtn').textContent = 'PNG exportieren (2×)'; $('exportBtn').disabled = false; }
 }
 
-(async () => {
+async function loadKit(selectId) {
+  const kits = await api('/api/kits');
+  $('kit').innerHTML = '';
+  for (const k of kits.kits) $('kit').append(new Option(`${k.name}${k.ready ? '' : ' (assets missing)'}`, k.id));
+  $('kit').value = selectId || kits.activeKit;
+  if (selectId) await fetch('/api/kit/select', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kitId: $('kit').value }) });
   [kit, assets] = await Promise.all([api('/api/kit'), api('/api/assets')]);
-  $('versions').textContent = `Renderer ${kit.versions.renderer} · Brief ${kit.versions.briefSchema} · Canon ${kit.canon.revision.slice(0, 7)}`;
+  $('versions').textContent = `Kit ${kit.name} · Renderer ${kit.versions.renderer} · Brief ${kit.versions.briefSchema}`;
+  $('hero').innerHTML = ''; $('corner').innerHTML = ''; $('corner').append(new Option('keine', ''));
   const [examples, templates] = await Promise.all([api('/api/examples'), api('/api/templates')]);
+  $('example').innerHTML = ''; $('template').innerHTML = '';
   for (const t of templates) $('template').append(new Option(`${t.title} v${t.version}`, t.id));
   for (const e of examples) $('example').append(new Option(e, e));
   for (const a of assets) {
@@ -207,13 +215,17 @@ async function exportPng() {
     }
     if (a.roles.includes('corner')) $('corner').append(new Option(a.id, a.id));
   }
-  $('example').value = 'trust-landscape';
+  if (examples.length) { $('example').value = examples[0]; load(await api(`/api/example/${examples[0]}`)); }
+}
+
+(async () => {
+  $('kit').onchange = () => loadKit($('kit').value);
   $('example').onchange = async () => load(await api(`/api/example/${$('example').value}`));
   $('f').addEventListener('input', changed);
   $('addSpan').onclick = () => { spanRow(); changed(); };
   $('exportBtn').onclick = exportPng;
   window.addEventListener('resize', fit);
-  load(await api('/api/example/trust-landscape'));
+  await loadKit();
 })();
 </script>
 </body>

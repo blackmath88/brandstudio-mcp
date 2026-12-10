@@ -1,19 +1,21 @@
-// The one renderer: validated brief → HTML (template.mjs) → headless Chromium → PNG + manifest.
+// The one renderer: validated brief → HTML (template.mjs, kit-driven) → headless Chromium → PNG + manifest.
 // Shared by CLI, MCP and the studio. Offline (CSP + request blocking + offline context),
 // fixed viewport/DPR, waits for fonts, one render at a time, timeout, temporary profile removed.
+// Every manifest records the kit that produced it, so a render can never silently inherit
+// another brand's identity.
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir, platform, release } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { validateBrief, FORMATS, SCALES, BRIEF_SCHEMA_VERSION } from './schema.mjs';
+import { validateBrief } from './kit.mjs';
+import { FORMATS, SCALES, BRIEF_SCHEMA_VERSION, FORMAT_REGISTRY } from './schema.mjs';
 import { renderHtml, TEMPLATES } from './template.mjs';
-import { ASSETS, assetHash, fonts, canonRevision, REGISTRY_VERSION } from './registry.mjs';
 import { ROOT } from './paths.mjs';
 
 export const RENDERER_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 export const RENDER_LIMITS = { timeoutMs: 60_000, maxPixels: 6_000_000, concurrency: 1 };
-export const MANIFEST_FORMAT = 'bridge-work/render-manifest';
+export const MANIFEST_FORMAT = 'brandstudio/render-manifest';
 
 let queue = Promise.resolve();
 /* One render at a time: Chromium is the expensive part. */
@@ -51,33 +53,42 @@ export const CHECK = (doc = document) => {
   return { issues, boxes, fontsLoaded };
 };
 
-export function manifestBase(extra = {}) {
+export const kitSummary = (kit) => kit.manifest && ({
+  id: kit.id, name: kit.manifest.name, version: kit.manifest.version ?? null,
+  status: kit.manifest.status ?? 'custom', manifestVersion: kit.manifest.manifestVersion,
+  sha256: kit.sha256, canonRevision: kit.manifest.canon?.revision ?? null,
+});
+
+export function manifestBase(kit, extra = {}) {
   return {
-    format: MANIFEST_FORMAT, manifestVersion: 1,
+    format: MANIFEST_FORMAT, manifestVersion: 2,
     briefSchemaVersion: BRIEF_SCHEMA_VERSION,
-    rendererVersion: RENDERER_VERSION, registryVersion: REGISTRY_VERSION,
-    brandCanonRevision: canonRevision(),
+    rendererVersion: RENDERER_VERSION,
+    kit: kitSummary(kit),
     ...extra,
   };
 }
 
 /**
- * renderBrief(input, opts) → { ok, manifest, png?: Buffer, html?: string }
- * opts.scale overrides brief.scale (1 or 2). Invalid input never starts a browser.
+ * renderBrief(input, { kit, scale, timeoutMs }) → { ok, manifest, png?, html? }
+ * The kit is bound by the caller (CLI --kit / MCP server select_kit), never by the brief.
+ * Invalid input or a not-ready kit never starts a browser.
  */
-export async function renderBrief(input, opts = {}) {
-  const v = validateBrief(input);
-  if (!v.ok) return { ok: false, manifest: manifestBase({ ok: false, stage: 'validate', diagnostics: v.diagnostics }) };
+export async function renderBrief(input, { kit, scale: scaleOpt, timeoutMs } = {}) {
+  if (!kit) return { ok: false, manifest: { format: MANIFEST_FORMAT, manifestVersion: 2, ok: false, stage: 'kit', diagnostics: [diag('no-kit', '', 'No kit bound.')] } };
+  if (!kit.ready) return { ok: false, manifest: manifestBase(kit, { ok: false, stage: 'kit', diagnostics: [...kit.diagnostics, diag('kit-not-ready', '', `Kit "${kit.id}" is not ready; renders are refused until its pack validates.`)] }) };
+  const v = validateBrief(input, kit);
+  if (!v.ok) return { ok: false, manifest: manifestBase(kit, { ok: false, stage: 'validate', diagnostics: v.diagnostics }) };
   const brief = v.brief;
-  const scale = opts.scale ?? brief.scale ?? 2;
+  const scale = scaleOpt ?? brief.scale ?? 2;
   const { width, height } = FORMATS[brief.format];
-  if (!SCALES.includes(scale)) return { ok: false, manifest: manifestBase({ ok: false, stage: 'options', diagnostics: [diag('scale', 'scale', 'Scale must be 1 or 2.')] }) };
-  if (width * height * scale * scale > RENDER_LIMITS.maxPixels) return { ok: false, manifest: manifestBase({ ok: false, stage: 'options', diagnostics: [diag('too-large', 'scale', `Output would exceed ${RENDER_LIMITS.maxPixels} pixels.`)] }) };
-  const html = renderHtml(brief);
-  return exclusive(() => shoot(brief, html, { width, height, scale, timeoutMs: Math.min(opts.timeoutMs ?? RENDER_LIMITS.timeoutMs, RENDER_LIMITS.timeoutMs) }));
+  if (!SCALES.includes(scale)) return { ok: false, manifest: manifestBase(kit, { ok: false, stage: 'options', diagnostics: [diag('scale', 'scale', 'Scale must be 1 or 2.')] }) };
+  if (width * height * scale * scale > RENDER_LIMITS.maxPixels) return { ok: false, manifest: manifestBase(kit, { ok: false, stage: 'options', diagnostics: [diag('too-large', 'scale', `Output would exceed ${RENDER_LIMITS.maxPixels} pixels.`)] }) };
+  const html = renderHtml(brief, kit);
+  return exclusive(() => shoot(kit, brief, html, { width, height, scale, timeoutMs: Math.min(timeoutMs ?? RENDER_LIMITS.timeoutMs, RENDER_LIMITS.timeoutMs) }));
 }
 
-async function shoot(brief, html, { width, height, scale, timeoutMs }) {
+async function shoot(kit, brief, html, { width, height, scale, timeoutMs }) {
   const started = Date.now();
   const profile = mkdtempSync(join(tmpdir(), 'bw-brand-profile-'));
   let context = null, launching = null, timer = null;
@@ -114,15 +125,16 @@ async function shoot(brief, html, { width, height, scale, timeoutMs }) {
       ...check.fontsLoaded.filter((f) => !f.endsWith(':loaded')).map((f) => diag('font', '', `Font not loaded: ${f}`)),
     ];
     const ok = !diagnostics.some((d) => d.severity === 'error');
-    const fontInfo = fonts().map((f) => ({ family: f.family, weight: f.weight, sha256: f.sha256, matchesKit: f.sha256 === f.expected }));
+    const fontInfo = kit.fonts.map((f) => ({ family: f.family, weight: f.weight ?? null, weights: f.weights ?? null, variable: Boolean(f.variable), file: f.file, sha256: f.sha256, matchesKit: f.matches }));
     const assetIds = [...brief.assets.hero, ...(brief.assets.corner ? [brief.assets.corner] : [])];
-    const manifest = manifestBase({
+    const manifest = manifestBase(kit, {
       ok, stage: ok ? 'done' : 'layout',
       template: { id: brief.templateId, version: TEMPLATES[brief.templateId].version },
-      format: brief.format, width: width * scale, height: height * scale, cssWidth: width, cssHeight: height, scale,
+      format: brief.format, formatLabel: FORMAT_REGISTRY[brief.format].label, channel: FORMAT_REGISTRY[brief.format].channel,
+      width: width * scale, height: height * scale, cssWidth: width, cssHeight: height, scale,
       browser: { engine: 'chromium', version: browserVersion, driver: 'playwright-core@1.63.0', mode: 'new-headless (channel chromium)', os: `${platform()} ${release()}` },
       fonts: fontInfo,
-      assets: assetIds.map((id) => ({ id, source: ASSETS.get(id).source, sha256: assetHash(id) })),
+      assets: assetIds.map((id) => ({ id, source: kit.assets.get(id).source, sha256: createHash('sha256').update(kit.assets.get(id).svg()).digest('hex') })),
       fontsLoaded: check.fontsLoaded,
       layout: check.boxes,
       alt: brief.alt,
@@ -135,7 +147,7 @@ async function shoot(brief, html, { width, height, scale, timeoutMs }) {
     });
     return ok ? { ok, manifest, png, html, brief } : { ok, manifest };
   } catch (e) {
-    return { ok: false, manifest: manifestBase({ ok: false, stage: 'render', durationMs: Date.now() - started, diagnostics: [diag(e.code === 'timeout' ? 'timeout' : 'render', '', e.message)] }) };
+    return { ok: false, manifest: manifestBase(kit, { ok: false, stage: 'render', durationMs: Date.now() - started, diagnostics: [diag(e.code === 'timeout' ? 'timeout' : 'render', '', e.message)] }) };
   } finally {
     clearTimeout(timer);
     // A timeout can fire while Chromium is still starting: wait for it, then close it, so the

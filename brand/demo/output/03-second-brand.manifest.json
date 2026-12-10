@@ -1,0 +1,161 @@
+{
+  "format": "portrait",
+  "manifestVersion": 2,
+  "briefSchemaVersion": "bw.brief/1",
+  "rendererVersion": "0.2.0",
+  "kit": {
+    "id": "harborline",
+    "name": "Harborline",
+    "version": "1.0.0",
+    "status": "demo",
+    "manifestVersion": 1,
+    "sha256": "eac9a3b2d78af714640be1739ed771a8f9c9cbb9526252228a93dc1ec58cb221",
+    "canonRevision": null
+  },
+  "ok": true,
+  "stage": "done",
+  "template": {
+    "id": "editorial-card",
+    "version": "1.0.0"
+  },
+  "formatLabel": "LinkedIn feed card (portrait)",
+  "channel": "linkedin",
+  "width": 1080,
+  "height": 1350,
+  "cssWidth": 1080,
+  "cssHeight": 1350,
+  "scale": 1,
+  "browser": {
+    "engine": "chromium",
+    "version": "153.0.8010.12",
+    "driver": "playwright-core@1.63.0",
+    "mode": "new-headless (channel chromium)",
+    "os": "linux 7.2.15-1-omarchy"
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": null,
+      "weights": [
+        300,
+        400,
+        500,
+        600
+      ],
+      "variable": true,
+      "file": "fonts/inter-latin-wght-normal.woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "matchesKit": true
+    },
+    {
+      "family": "IBM Plex Mono",
+      "weight": 400,
+      "weights": null,
+      "variable": false,
+      "file": "fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "matchesKit": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "core.compass",
+      "source": "kits/harborline/assets/hero/core.compass.svg",
+      "sha256": "e9ccebc9a0607df94f2e6a25c2d71ab25a7f8a978216b3de6b27e7d9d529bf2e"
+    },
+    {
+      "id": "core.badge",
+      "source": "kits/harborline/assets/corner/core.badge.svg",
+      "sha256": "a2cc2e7a0e09e0e382735f5046c593da1086c3732e3e88fb9ee8eed0a9120ac3"
+    }
+  ],
+  "fontsLoaded": [
+    "Inter:300 600:loaded",
+    "IBM Plex Mono:400:loaded"
+  ],
+  "layout": {
+    "kicker": {
+      "x": 64,
+      "y": 64.40625,
+      "w": 253.09375,
+      "h": 25.1875,
+      "right": 317.09375,
+      "bottom": 89.59375
+    },
+    "logo": {
+      "x": 874.828125,
+      "y": 64,
+      "w": 141.171875,
+      "h": 26,
+      "right": 1016,
+      "bottom": 90
+    },
+    "headline": {
+      "x": 64,
+      "y": 112,
+      "w": 952,
+      "h": 212.78125,
+      "right": 1016,
+      "bottom": 324.78125
+    },
+    "subhead": {
+      "x": 64,
+      "y": 346.78125,
+      "w": 860,
+      "h": 91.78125,
+      "right": 924,
+      "bottom": 438.5625
+    },
+    "plate": {
+      "x": 64,
+      "y": 478.5625,
+      "w": 952,
+      "h": 745.4375,
+      "right": 1016,
+      "bottom": 1224
+    },
+    "sample": {
+      "x": 730.59375,
+      "y": 500.5625,
+      "w": 263.40625,
+      "h": 34,
+      "right": 994,
+      "bottom": 534.5625
+    },
+    "hero": {
+      "x": 380,
+      "y": 691.28125,
+      "w": 320,
+      "h": 320,
+      "right": 700,
+      "bottom": 1011.28125
+    },
+    "footer": {
+      "x": 64,
+      "y": 1264,
+      "w": 952,
+      "h": 22,
+      "right": 1016,
+      "bottom": 1286
+    }
+  },
+  "alt": "Revised fictional launch card: a compass pictogram on a pale plate with a badge sticker. Headline: Built for teams in the field. Version 2.0 keeps notes, maps and signals in one calm place.",
+  "article": null,
+  "sample": true,
+  "briefSha256": "8ec11f4847bf4e31980ad25a267878e7e99599b2cf617c7187c856b93c1a58c0",
+  "output": {
+    "mimeType": "image/png",
+    "bytes": 74037,
+    "sha256": "155f6975ebd2c6828b639f313897c1c555b6ba01504206b64e8c675bb963421a"
+  },
+  "durationMs": 1043,
+  "diagnostics": [],
+  "renderId": "r-261154252fa8c207",
+  "createdAt": "2026-12-10T18:48:59.010Z",
+  "expiresAt": "2026-12-11T18:48:59.010Z",
+  "variants": [
+    "png",
+    "manifest",
+    "brief"
+  ]
+}

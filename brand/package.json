@@ -1,9 +1,9 @@
 {
-  "name": "@bridge-work/brand",
+  "name": "@brandstudio/mcp",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Bridge Work Brand Studio: brand kit, one Chromium renderer, CLI, MCP and a local studio. Local tooling only; the Astro build never needs it.",
+  "description": "Brand Studio MCP: versioned brand kits, one Chromium renderer, CLI, MCP server and a local studio. Ships a bundled fictional demo kit; bridge-work stays available as a reference kit.",
   "bin": {
     "bw-brand": "cli.mjs"
   },
@@ -13,6 +13,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "test:e2e": "node test/e2e-mcp.mjs && node test/e2e-studio.mjs",
+    "demo": "node demo/run-demo.mjs",
     "mcp": "node mcp-server.mjs",
     "mcp:http": "node mcp-server.mjs --http",
     "studio": "node studio/server.mjs"
