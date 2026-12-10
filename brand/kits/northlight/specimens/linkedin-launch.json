@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "portrait",
+  "theme": "cream",
+  "kicker": "Product launch",
+  "headline": "Meet Northlight 2.0.",
+  "subhead": [
+    { "text": "The field kit for " },
+    { "text": "calm, reliable teams", "emphasis": true },
+    { "text": ". Notes, maps and signals in one place." }
+  ],
+  "footer": "Fictional demo · not for publication",
+  "assets": { "hero": ["core.compass"], "corner": "core.badge" },
+  "alt": "Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.",
+  "sample": true
+}

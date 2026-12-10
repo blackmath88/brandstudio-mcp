@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "landscape",
+  "theme": "cream",
+  "kicker": "Harbour note",
+  "headline": "Same brief, second brand.",
+  "subhead": [
+    { "text": "This specimen was created by " },
+    { "text": "kit init", "emphasis": true },
+    { "text": " from this starter folder." }
+  ],
+  "footer": "harborline.example · fictional demo brand",
+  "assets": { "hero": ["core.wave"], "corner": "core.badge" },
+  "alt": "Fictional Harborline specimen card with a wave pictogram and badge sticker. Headline: Same brief, second brand.",
+  "sample": true
+}

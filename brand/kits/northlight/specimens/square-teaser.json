@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "square",
+  "theme": "cream",
+  "kicker": "Teaser",
+  "headline": "Signals, not noise.",
+  "subhead": [
+    { "text": "Two pictograms, " },
+    { "text": "one message", "emphasis": true },
+    { "text": ". Square card for generic social channels." }
+  ],
+  "footer": "northlight.example · fictional demo brand",
+  "assets": { "hero": ["core.spark", "core.wave"] },
+  "alt": "Fictional Northlight Studio square teaser card with spark and wave pictograms. Headline: Signals, not noise.",
+  "sample": true
+}

@@ -2,3 +2,6 @@
 evidence/site/*.png
 evidence/mcp/*.png
 packages/*/card-*.png
+# generated locally
+.active-kit
+kits/harborline/

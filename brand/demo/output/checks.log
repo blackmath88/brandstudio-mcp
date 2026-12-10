@@ -1,0 +1,159 @@
+# brandstudio-mcp checks — 2026-12-10T18:48:08Z — node v26.13.1 — playwright-core 1.63.0
+
+## npm test (unit)
+✔ kits: bundled demo kit is ready from a clean clone; bridge-work is a reference kit gated on its licensed fonts (3.562549ms)
+✔ kit manifests: versioned, hashed, licensed; bundled fonts match their recorded sha256 (1.996072ms)
+✔ all specimens of every kit validate against their own kit (11.414607ms)
+✔ format registry: LinkedIn portrait + landscape and generic square, with limits and template compatibility (1.306457ms)
+✔ limits are enforced, never truncated (4.619713ms)
+✔ control characters and line breaks are rejected (1.37235ms)
+✔ assets are kit-scoped: allowlist only, roles enforced, no URLs or paths (2.773974ms)
+✔ kit binding: theme and template are checked against the active kit, not hardcoded (0.621268ms)
+✔ typed text is escaped; no caller markup, CSS or scripts reach the page; identity comes from the kit (3.141156ms)
+✔ SAMPLE briefs are visibly labelled (0.931616ms)
+✔ bridge-work canon: vendored files match the pinned design-system hashes (divergence detection) (0.658781ms)
+✔ every ready kit: surface text contrast on paper/plate meets WCAG AA (0.975764ms)
+✔ BYOB onboarding: init from an authorised folder, validate the pack, register, render (13.808708ms)
+✔ renderer: clean-clone render under the demo kit; reference kit refused while its fonts are absent (5835.57374ms)
+✔ store: opaque ids, enumerated variants, expiry, caps, traversal and symlinks (7.401869ms)
+
+## npm run test:e2e (e2e-mcp + e2e-studio)
+ok   setup: kit init from examples/byob-starter (BYOB) — []
+ok   stdio: 11 tools discovered — get_brand_kit, get_example, list_assets, list_kits, list_templates, preview_kit, render_card, retrieve_artifact, select_kit, validate_brief, validate_kit
+ok   stdio: list_kits shows demo + reference + onboarded kits — bridge-work:false northlight:true testkit:true
+ok   stdio: default active kit is the bundled demo
+ok   stdio: bridge-work reference kit is listed as missing-assets without its licensed fonts
+ok   stdio: active brand kit (northlight) — northlight fonts=2
+ok   stdio: kit identity fields
+ok   stdio: validate_kit — northlight ok, bridge-work missing-font
+ok   stdio: assets are kit-scoped
+ok   stdio: validate linkedin-launch
+ok   stdio: render linkedin-launch — 1080×1350 r-35ccf2eaa46425b4
+ok   stdio: resource linkedin-launch.png
+ok   stdio: retrieve_artifact image linkedin-launch
+ok   stdio: manifest fields linkedin-launch
+ok   stdio: validate square-teaser
+ok   stdio: render square-teaser — 1200×1200 r-e3597934de1e1458
+ok   stdio: resource square-teaser.png
+ok   stdio: retrieve_artifact image square-teaser
+ok   stdio: manifest fields square-teaser
+ok   stdio: repeated renders are pixel-identical — diff=0
+ok   stdio: preview_kit renders a specimen sheet — 1392×784 linkedin-launch,square-teaser
+ok   stdio: specimen sheet is a PNG
+ok   stdio: specimen sheet manifest
+ok   stdio: select_kit refuses bridge-work while fonts are missing
+ok   stdio: select_kit binds the onboarded kit
+ok   stdio: same brief validates under the second kit
+ok   stdio: same brief renders under second brand — kit=testkit
+ok   stdio: manifest records the second kit, identical briefSha256
+ok   stdio: markup is escaped, not executed (no requests, no errors) — []
+ok   stdio: URL as asset rejected
+ok   stdio: path as asset rejected
+ok   stdio: unknown asset id rejected
+ok   stdio: asset from another kit rejected
+ok   stdio: extra fields (css) ignored, never rendered
+ok   stdio: headline over 100 chars rejected (no truncation)
+ok   stdio: layout overflow diagnosed — overflow:logo overflow:headline overflow:plate overflow:sample overflow:footer
+ok   stdio: 32 KiB request limit
+ok   stdio: retrieve with path-like id rejected
+ok   stdio: retrieve with non-enumerated variant rejected
+ok   stdio: traversal via resource URI rejected
+ok   http: 11 tools discovered — get_brand_kit, get_example, list_assets, list_kits, list_templates, preview_kit, render_card, retrieve_artifact, select_kit, validate_brief, validate_kit
+ok   http: list_kits shows demo + reference + onboarded kits — bridge-work:false northlight:true testkit:true
+ok   http: default active kit is the bundled demo
+ok   http: bridge-work reference kit is listed as missing-assets without its licensed fonts
+ok   http: active brand kit (northlight) — northlight fonts=2
+ok   http: kit identity fields
+ok   http: validate_kit — northlight ok, bridge-work missing-font
+ok   http: assets are kit-scoped
+ok   http: validate linkedin-launch
+ok   http: render linkedin-launch — 1080×1350 r-b5e30774260ca9cf
+ok   http: resource linkedin-launch.png
+ok   http: retrieve_artifact image linkedin-launch
+ok   http: manifest fields linkedin-launch
+ok   http: validate square-teaser
+ok   http: render square-teaser — 1200×1200 r-86ae8f4e8ed8b504
+ok   http: resource square-teaser.png
+ok   http: retrieve_artifact image square-teaser
+ok   http: manifest fields square-teaser
+ok   http: repeated renders are pixel-identical — diff=0
+ok   http: preview_kit renders a specimen sheet — 1392×784 linkedin-launch,square-teaser
+ok   http: specimen sheet is a PNG
+ok   http: specimen sheet manifest
+ok   http: select_kit refuses bridge-work while fonts are missing
+ok   http: select_kit binds the onboarded kit
+ok   http: same brief validates under the second kit
+ok   http: same brief renders under second brand — kit=testkit
+ok   http: manifest records the second kit, identical briefSha256
+ok   http: markup is escaped, not executed (no requests, no errors) — []
+ok   http: URL as asset rejected
+ok   http: path as asset rejected
+ok   http: unknown asset id rejected
+ok   http: asset from another kit rejected
+ok   http: extra fields (css) ignored, never rendered
+ok   http: headline over 100 chars rejected (no truncation)
+ok   http: layout overflow diagnosed — overflow:logo overflow:headline overflow:plate overflow:sample overflow:footer
+ok   http: 32 KiB request limit
+ok   http: retrieve with path-like id rejected
+ok   http: retrieve with non-enumerated variant rejected
+ok   http: traversal via resource URI rejected
+ok   http: foreign Origin refused — 403
+ok   http: foreign Host header refused (DNS rebinding) — 403
+ok   timeout during launch reported
+ok   next render after a timeout succeeds
+ok   no orphaned Chromium after the timeout
+ok   temporary Chromium profiles removed
+85 passed, 0 failed
+ok   studio loads the demo kit example and previews it
+ok   layout check passes for the example
+ok   kit selector lists kits with the demo active
+ok   editing the headline updates the live preview
+ok   kicker is rendered uppercase by the template, text stays typed
+ok   over-limit headline: counter and schema diagnostic
+ok   export disabled while invalid
+ok   layout overflow diagnosed live in the preview — logo extends outside the card. overflow · logoheadline extends outside the card. overflow · headlineheadline is wider than its box (a word is too long). overflow · headlineplate extends outside the card. overflow · platesample extends outside the card. overflow · samplefooter extends outside the card. overflow · footer
+ok   square format + second pictogram previews
+ok   export produces a 2400×2400 PNG via the shared renderer — 2400×2400
+ok   download is served as attachment
+ok   manifest matches the edit (kit + format)
+ok   switching kit reloads examples/assets under the second brand
+ok   export under the second kit is stamped with it — testkit
+ok   no horizontal scroll at phone width
+ok   foreign Host refused
+ok   cross-origin POST refused
+ok   artifact traversal refused
+ok   selecting the not-ready reference kit refused
+ok   no page errors
+20 passed, 0 failed
+
+## node demo/run-demo.mjs (transcript tail)
+→ get_example({"name":"linkedin-launch"})
+← {"kit":"northlight","brief":{"schemaVersion":"bw.brief/1","templateId":"editorial-card","format":"portrait","theme":"cream","kicker":"Product launch","headline":"Meet Northlight 2.0.","subhead":[{"text":"The field kit for "},{"text":"calm, reliable teams","emphasis":true},{"text":". Notes, maps and signals in one place."}],"footer":"Fictional demo · not for publication","assets":{"hero":["core.compass"],"corner":"core.badge"},"alt":"Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.","sample":true}}
+example brief: kicker="Product launch" headline="Meet Northlight 2.0." format=portrait assets={"hero":["core.compass"],"corner":"core.badge"}
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+→ render_card({brief…})
+← {"ok":true,"kit":"northlight","renderId":"r-861a111a8ab23df0","width":1080,"height":1350,"format":"portrait","alt":"Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.","sample":true,"expiresAt":"2026-12-11T18:48:56.727Z","outputSha256":"423ed37f099e047f71aa2079c57e02d48a096b8b88051291f61049f3c31bfe0c","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/01-linkedin-card.png (1080x1350, kit=northlight, sha256=423ed37f099e047f…) + manifest
+-- 2. revise the copy and render again (same kit, same assets) --
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+→ render_card({brief…})
+← {"ok":true,"kit":"northlight","renderId":"r-16d38de5231cea73","width":1080,"height":1350,"format":"portrait","alt":"Revised fictional launch card: a compass pictogram on a pale plate with a badge sticker. Headline: Built for teams in the field. Version 2.0 keeps notes, maps and signals in one calm place.","sample":true,"expiresAt":"2026-12-11T18:48:57.875Z","outputSha256":"b5f6fe4153569358fca7a1a08c5580541d2861d1217cd8ef629878d90f9b7056","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/02-revised-copy.png (1080x1350, kit=northlight, sha256=b5f6fe4153569358…) + manifest
+-- 3. select_kit("harborline") and render the SAME revised brief under the second brand --
+→ select_kit({"kitId":"harborline"})
+← {"ok":true,"activeKit":"harborline","name":"Harborline","kitSha256":"eac9a3b2d78af714640be1739ed771a8f9c9cbb9526252228a93dc1ec58cb221"}
+→ validate_brief({brief…})
+← {"ok":true,"diagnostics":[]}
+→ render_card({brief…})
+← {"ok":true,"kit":"harborline","renderId":"r-261154252fa8c207","width":1080,"height":1350,"format":"portrait","alt":"Revised fictional launch card: a compass pictogram on a pale plate with a badge sticker. Headline: Built for teams in the field. Version 2.0 keeps notes, maps and signals in one calm place.","sample":true,"expiresAt":"2026-12-11T18:48:59.010Z","outputSha256":"155f6975ebd2c6828b639f313897c1c555b6ba01504206b64e8c675bb963421a","diagnostics":[],"uris":"png,manifest,brief"}
+saved demo/output/03-second-brand.png (1080x1350, kit=harborline, sha256=155f6975ebd2c682…) + manifest
+note: briefSha256 identical across 02 and 03? true · kit 02=northlight 03=harborline
+-- 4. compose the three PNGs side by side --
+side-by-side.png 3336×1350 · sha256 4efd7422058de9a17afd7e3f9a068aa4cdb7fb1e9e73384a022a068ae0bcf2e1
+== done ==
+01-linkedin-card.png  kit=northlight  renderId=r-861a111a8ab23df0  sha256=423ed37f099e047f…
+02-revised-copy.png  kit=northlight  renderId=r-16d38de5231cea73  sha256=b5f6fe4153569358…
+03-second-brand.png  kit=harborline  renderId=r-261154252fa8c207  sha256=155f6975ebd2c682…
+side-by-side.png · demo.json · demo.log → demo/output/

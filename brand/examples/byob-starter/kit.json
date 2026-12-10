@@ -1,0 +1,37 @@
+{
+  "id": "harborline",
+  "name": "Harborline",
+  "status": "demo",
+  "note": "Second fictional brand used by the demo to prove bring-your-own-brand onboarding. Created with `node cli.mjs kit init --from examples/byob-starter --id harborline`. Fonts are SIL OFL 1.1 (fonts/OFL.txt).",
+  "wordmark": "harborline",
+  "logo": {
+    "name": "Harbour bars",
+    "markSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"28\" height=\"6\" rx=\"3\" fill=\"#16324f\"/><rect x=\"2\" y=\"13\" width=\"20\" height=\"6\" rx=\"3\" fill=\"#4f7a9b\"/><rect x=\"2\" y=\"22\" width=\"12\" height=\"6\" rx=\"3\" fill=\"#f2b705\"/></svg>",
+    "source": "Original mark authored for this starter pack."
+  },
+  "colors": {
+    "canonical": { "navy": "#16324f", "steel": "#4f7a9b", "buoy": "#f2b705", "rope": "#d1495b" },
+    "surface": { "paper": "#f4f1ea", "ink": "#17202a", "muted": "#55606c", "plate": "#e3ded2", "kicker": "#0f4c81", "flag": "#d1495b" }
+  },
+  "themes": ["cream"],
+  "fonts": [
+    {
+      "family": "Inter", "variable": true, "weights": [300, 400, 500, 600],
+      "file": "fonts/inter-latin-wght-normal.woff2",
+      "license": "OFL-1.1", "licenseFile": "fonts/OFL.txt",
+      "source": "github.com/rsms/inter via @fontsource-variable/inter@5.3.1 (latin subset)"
+    },
+    {
+      "family": "IBM Plex Mono", "weight": 400,
+      "file": "fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "license": "OFL-1.1", "licenseFile": "fonts/OFL.txt",
+      "source": "github.com/IBM/plex via @fontsource/ibm-plex-mono@5.3.2 (latin subset)"
+    }
+  ],
+  "grammar": [
+    "The agent chooses the message; the brand owns the visual grammar; the renderer produces the artifact.",
+    "One loud colour per card: the flag bar and kicker.",
+    "Headline in Inter Light, tight tracking; kicker and footer in IBM Plex Mono.",
+    "Assets come from the kit registry only."
+  ]
+}

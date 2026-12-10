@@ -1,0 +1,161 @@
+{
+  "format": "portrait",
+  "manifestVersion": 2,
+  "briefSchemaVersion": "bw.brief/1",
+  "rendererVersion": "0.2.0",
+  "kit": {
+    "id": "northlight",
+    "name": "Northlight Studio",
+    "version": "1.0.0",
+    "status": "demo",
+    "manifestVersion": 1,
+    "sha256": "512f75ed4b5ef77652f2352fe6b0748d17b12c7286747375b6659bc3e42707c4",
+    "canonRevision": null
+  },
+  "ok": true,
+  "stage": "done",
+  "template": {
+    "id": "editorial-card",
+    "version": "1.0.0"
+  },
+  "formatLabel": "LinkedIn feed card (portrait)",
+  "channel": "linkedin",
+  "width": 1080,
+  "height": 1350,
+  "cssWidth": 1080,
+  "cssHeight": 1350,
+  "scale": 1,
+  "browser": {
+    "engine": "chromium",
+    "version": "153.0.8010.12",
+    "driver": "playwright-core@1.63.0",
+    "mode": "new-headless (channel chromium)",
+    "os": "linux 7.2.15-1-omarchy"
+  },
+  "fonts": [
+    {
+      "family": "Space Grotesk",
+      "weight": null,
+      "weights": [
+        300,
+        400,
+        500,
+        600
+      ],
+      "variable": true,
+      "file": "fonts/space-grotesk-latin-wght-normal.woff2",
+      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+      "matchesKit": true
+    },
+    {
+      "family": "Space Mono",
+      "weight": 400,
+      "weights": null,
+      "variable": false,
+      "file": "fonts/space-mono-latin-400-normal.woff2",
+      "sha256": "fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b",
+      "matchesKit": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "core.compass",
+      "source": "kits/northlight/assets.mjs#core.compass",
+      "sha256": "823dfbaa76f0604b078e5d73f556cda2d02e71ca554682e23c793c5a669791fd"
+    },
+    {
+      "id": "core.badge",
+      "source": "kits/northlight/assets.mjs#core.badge",
+      "sha256": "c9f0846cff486a0a0aed45814c44acc809ab55588c8136ff6014f464fa6b37c6"
+    }
+  ],
+  "fontsLoaded": [
+    "Space Grotesk:300 600:loaded",
+    "Space Mono:400:loaded"
+  ],
+  "layout": {
+    "kicker": {
+      "x": 64,
+      "y": 65.40625,
+      "w": 189.515625,
+      "h": 25.1875,
+      "right": 253.515625,
+      "bottom": 90.59375
+    },
+    "logo": {
+      "x": 864.625,
+      "y": 64,
+      "w": 151.375,
+      "h": 28,
+      "right": 1016,
+      "bottom": 92
+    },
+    "headline": {
+      "x": 64,
+      "y": 114,
+      "w": 952,
+      "h": 106.390625,
+      "right": 1016,
+      "bottom": 220.390625
+    },
+    "subhead": {
+      "x": 64,
+      "y": 242.390625,
+      "w": 860,
+      "h": 91.78125,
+      "right": 924,
+      "bottom": 334.171875
+    },
+    "plate": {
+      "x": 64,
+      "y": 374.171875,
+      "w": 952,
+      "h": 846.828125,
+      "right": 1016,
+      "bottom": 1221
+    },
+    "sample": {
+      "x": 726.8125,
+      "y": 396.171875,
+      "w": 267.1875,
+      "h": 37,
+      "right": 994,
+      "bottom": 433.171875
+    },
+    "hero": {
+      "x": 380,
+      "y": 637.578125,
+      "w": 320,
+      "h": 320,
+      "right": 700,
+      "bottom": 957.578125
+    },
+    "footer": {
+      "x": 64,
+      "y": 1261,
+      "w": 952,
+      "h": 25,
+      "right": 1016,
+      "bottom": 1286
+    }
+  },
+  "alt": "Fictional Northlight Studio launch card: a compass pictogram on a pale plate with a small badge sticker in the corner. Headline: Meet Northlight 2.0. The field kit for calm, reliable teams.",
+  "article": null,
+  "sample": true,
+  "briefSha256": "4512a0c5ed541d96e8949d5f4502351918d6377984621cc4f45d8444b26feb0f",
+  "output": {
+    "mimeType": "image/png",
+    "bytes": 71069,
+    "sha256": "423ed37f099e047f71aa2079c57e02d48a096b8b88051291f61049f3c31bfe0c"
+  },
+  "durationMs": 1079,
+  "diagnostics": [],
+  "renderId": "r-861a111a8ab23df0",
+  "createdAt": "2026-12-10T18:48:56.727Z",
+  "expiresAt": "2026-12-11T18:48:56.727Z",
+  "variants": [
+    "png",
+    "manifest",
+    "brief"
+  ]
+}
