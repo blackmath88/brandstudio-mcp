@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "portrait",
+  "theme": "cream",
+  "kicker": "Accessibility red team",
+  "headline": "PDF Factory, first run.",
+  "subhead": [
+    { "text": "93 of 137", "emphasis": true },
+    { "text": " conditions now have a check. That is coverage, not compliance. 14 implementation cards, one merged run." }
+  ],
+  "footer": "SAMPLE copy · pending owner approval",
+  "assets": { "hero": ["picto.document", "picto.checklist", "picto.audit"] },
+  "alt": "SAMPLE card. Three bridge-work pictograms: document, checklist and audit. Headline: PDF Factory, first run. 93 of 137 conditions now have a check; coverage, not compliance.",
+  "sample": true
+}

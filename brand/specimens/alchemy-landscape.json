@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "landscape",
+  "theme": "cream",
+  "kicker": "Learning notebook",
+  "headline": "What even is Alchemy?",
+  "subhead": [
+    { "text": "Requirements are the bridge from " },
+    { "text": "Effect to Alchemy", "emphasis": true },
+    { "text": ". Infrastructure as typed code, one step at a time." }
+  ],
+  "footer": "Lab note · bridge-work.ai",
+  "assets": { "hero": ["picto.transform", "picto.architecture"] },
+  "alt": "Two bridge-work pictograms, transform and architecture, on a light plate. Headline: What even is Alchemy? Requirements are the bridge from Effect to Alchemy."
+}

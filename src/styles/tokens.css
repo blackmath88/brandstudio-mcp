@@ -1,0 +1,63 @@
+/* ============================================================
+   bridge-work.ai — canonical design tokens · v1.3
+   THE source of truth. React/site/tools reconcile toward this.
+   ============================================================ */
+:root{
+  /* structural palette (canon values — never the brighter set) */
+  --teal:#1a7a6d; --teal-br:#23A595; --teal-dark:#0f5c52; --teal-deep:#0a4a3f;
+  --purple:#3d1f47; --purple-mid:#5a3068; --violet:#6e43a7;
+  --amber:#c48a2a; --gold:#b78100;
+  --cyan:#2a8fa0;            /* tool accent · connect */
+  --accent-violet:#8a5ac4;  /* tool accent · govern */
+  --rose:#d4416b;           /* SEMANTIC — earned/active/signal only */
+  --black:#050505; --cream:#f0ebe3;
+
+  /* typography — Basel stack (self-hosted in production) */
+  --font-display:'Switzer','Helvetica Neue',system-ui,sans-serif;
+  --font-body:'Switzer','Helvetica Neue',system-ui,sans-serif;
+  --font-mono:'Fragment Mono',ui-monospace,monospace;
+  --display:var(--font-display);
+  --body:var(--font-body);
+  --mono:var(--font-mono);
+
+  /* motion */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-ui:cubic-bezier(0,0,.2,1);
+  --dur-fast:100ms; --dur-med:250ms; --dur-slow:450ms;
+
+  /* layout */
+  --edge:clamp(20px,5vw,72px);
+
+  /* corner geometry v1 — one curve family for every surface.
+     Sizes step s → m → l. A nested surface takes the parent's radius minus its inset:
+       inner = max(0, outer − inset)   e.g. calc(max(0px, var(--corner-l) - 12px))
+     Where the browser supports `corner-shape`, surfaces use a squircle and the radii
+     grow so the visible curve keeps roughly the same size. Never mix shapes on one page. */
+  --corner-xs:3px; --corner-s:6px; --corner-m:10px; --corner-l:16px;
+  --corner-shape:round;
+
+  /* pictogram construction constants */
+  --pic-stroke:7;           /* on a 120 grid */
+  --pic-grid:120;
+}
+
+/* brand mode (dark · public) — default */
+:root, [data-theme="dark"]{
+  --bg:#050505; --surface:#0b0b0c; --panel:#0d0d0e;
+  --ink:#f0ebe3; --muted:rgba(240,235,227,.6); --faint:rgba(240,235,227,.38); --ghost:rgba(240,235,227,.18);
+  --border:rgba(240,235,227,.1); --border-l:rgba(240,235,227,.06);
+  --teal-txt:#23A595;
+}
+/* tool mode (light · Lab) */
+[data-theme="light"]{
+  --bg:#f0ebe3; --surface:#fff; --panel:#e9e3d8;
+  --ink:#1d1d1f; --muted:#5e5e63; --faint:#90908f; --ghost:rgba(29,29,31,.2);
+  --border:#ddd5c6; --border-l:#e7e0d3;
+  --teal-txt:#147567;
+}
+
+/* Squircle corners where supported. The radius grows because a squircle of the same
+   radius reads tighter than a circular arc. */
+@supports (corner-shape: squircle){
+  :root{ --corner-xs:4px; --corner-s:9px; --corner-m:16px; --corner-l:26px; --corner-shape:squircle; }
+}

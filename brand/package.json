@@ -1,0 +1,32 @@
+{
+  "name": "@bridge-work/brand",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bridge Work Brand Studio: brand kit, one Chromium renderer, CLI, MCP and a local studio. Local tooling only; the Astro build never needs it.",
+  "bin": {
+    "bw-brand": "cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e-mcp.mjs && node test/e2e-studio.mjs",
+    "mcp": "node mcp-server.mjs",
+    "mcp:http": "node mcp-server.mjs --http",
+    "studio": "node studio/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "effect": "4.1.4",
+    "pixelmatch": "7.1.0",
+    "playwright-core": "1.63.0",
+    "pngjs": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

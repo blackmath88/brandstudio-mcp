@@ -1,0 +1,4 @@
+# Large or duplicate evidence (regenerate with the scripts; results are in the JSON/logs)
+evidence/site/*.png
+evidence/mcp/*.png
+packages/*/card-*.png

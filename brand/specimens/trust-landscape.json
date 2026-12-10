@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "landscape",
+  "theme": "cream",
+  "kicker": "Clickbait",
+  "headline": "I wrote about boobs.",
+  "subhead": [
+    { "text": "Actually it's about " },
+    { "text": "AI, UX and trust", "emphasis": true },
+    { "text": ". The boobs are in chapter 12." }
+  ],
+  "footer": "Designing trust in AI · bridge-work.ai",
+  "assets": { "hero": ["trust.calculator.flipped"], "corner": "trust.buddy" },
+  "article": { "slug": "designing-trust-in-ai", "locale": "en" },
+  "alt": "A pixel-art pocket calculator turned upside down so 58008 reads BOOBS, with a small flag-bearer in the corner. Headline: I wrote about boobs. Actually it's about AI, UX and trust."
+}

@@ -1,0 +1,47 @@
+{
+  "format": "bridge-work/brand-kit",
+  "version": "1.0.0",
+  "canon": {
+    "repo": "https://github.com/blackmath88/bridge-work-design-system",
+    "revision": "cfbb0ce950bbdf70c349d99a676572352b99624c",
+    "note": "Authoritative for logo, colours, fonts, geometry and pictograms. The website vendors these files; npm test in brand/ checks the vendored copies against the hashes below and reports divergence instead of silently diverging.",
+    "vendored": {
+      "src/data/pictograms.mjs": { "canonPath": "src/data/pictograms.mjs", "sha256": "baea7f9b4fbadad0005ba5ad2ec346b089929c91636b7cb142803ca686a89026", "status": "identical" },
+      "src/data/pictogram-engine.mjs": { "canonPath": "src/data/pictogram-engine.mjs", "sha256": "4449bca0f1928ee792eb705686631ed2ae05a8dbc4e91705ae8cd09394de8f8a", "status": "identical" },
+      "src/styles/tokens.css": { "canonPath": "src/styles/tokens.css", "canonSha256": "ec6ad71a251e35151c50262402722610a51d5181746977fa81c7f8ef6001ec8d", "sha256": "155aeb396624d7c42b5e6bf2036dfaaaf2b4bb00cce2393f5d89b5492800d69f", "status": "website-extended", "difference": "Website adds --display/--body/--mono aliases and corner geometry v1 (--corner-*). All canonical values unchanged." }
+    }
+  },
+  "colors": {
+    "canonical": {
+      "teal": "#1a7a6d", "purple": "#3d1f47", "amber": "#c48a2a", "rose": "#d4416b", "cream": "#f0ebe3", "black": "#050505"
+    },
+    "editorial": {
+      "status": "approved extension (Trust essay LinkedIn cards, owner-approved 7 Dec 2026); not canonical tokens and must not override them",
+      "paper": "#f5f3ed",
+      "ink": "#242728",
+      "muted": "#626a67",
+      "plate": "#e8e8df",
+      "kicker": "#ad3a3b",
+      "flag": "#ce494a"
+    }
+  },
+  "logo": {
+    "name": "Signal Mark",
+    "cells": ["teal", "purple", "amber", "rose-quarter-arc"],
+    "wordmark": "bridge · work",
+    "source": "Same four cells as the website favicon (src/layouts/Base.astro) and the canon mark."
+  },
+  "fonts": [
+    { "family": "Switzer", "weight": 300, "file": "public/fonts/Switzer-Light.woff2", "sha256": "c345686e277e61002fd90582285a80a03c9ed55237a0cad1a4d1a1aa37371fc0" },
+    { "family": "Switzer", "weight": 400, "file": "public/fonts/Switzer-Regular.woff2", "sha256": "ddd9595560c35725e00d01667ce9bee519d245620e610844f0dd149df10b5d5f" },
+    { "family": "Switzer", "weight": 500, "file": "public/fonts/Switzer-Medium.woff2", "sha256": "7393d1abac009ede0da9f95d6c83479a08d798e28d3509575e02fb1d2346866f" },
+    { "family": "Switzer", "weight": 600, "file": "public/fonts/Switzer-Semibold.woff2", "sha256": "d6497c264dbf70ae51add5103b6c7553dadff334b5853d09adf8c9f1c63ad36b" },
+    { "family": "Fragment Mono", "weight": 400, "file": "public/fonts/FragmentMono-Regular.woff2", "sha256": "44c4e39bff5e76652a24a872cbebabccbcfb20f62c4633b27c1f2745cba86b56" }
+  ],
+  "grammar": [
+    "The agent chooses the message; the brand owns the visual grammar; the renderer produces the artifact.",
+    "One loud colour per card: the red flag bar and kicker. Rose stays semantic (logo only).",
+    "Headline in Switzer Light, tight tracking; kicker and footer in Fragment Mono.",
+    "Assets come from the shared registry only: the essay's own pixel characters or canonical pictograms."
+  ]
+}

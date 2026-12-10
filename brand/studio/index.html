@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Brand Studio · bridge-work</title>
+<style>
+  :root { --paper:#f5f3ed; --ink:#242728; --muted:#626a67; --plate:#e8e8df; --line:#d8d6cc; --flag:#ce494a; --teal:#1a7a6d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header small { color: var(--muted); }
+  .mark { display: inline-grid; grid-template-columns: repeat(2, 9px); gap: 2px; }
+  .mark i { width: 9px; height: 9px; background: #1a7a6d; } .mark i:nth-child(2){background:#3d1f47} .mark i:nth-child(3){background:#c48a2a} .mark i:nth-child(4){background:#d4416b;border-radius:100% 0 0 0}
+  main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 0; min-height: calc(100vh - 54px); }
+  form { padding: 16px 20px 40px; border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 54px); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend, label > span { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  label { display: block; margin-bottom: 12px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  textarea { min-height: 70px; resize: vertical; }
+  .count { float: right; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: #b3261e; font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg label { margin: 0; } .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; padding: 6px 12px; cursor: pointer; font-weight: 500 !important; margin: 0 !important; }
+  .seg input:checked + span { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + span { outline: 2px solid var(--teal); }
+  .span-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+  .span-row label { margin: 0; font-size: 13px; display: flex; gap: 4px; align-items: center; }
+  button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; max-height: 220px; overflow: auto; padding: 2px; }
+  .asset { border: 1px solid var(--line); border-radius: 6px; background: var(--plate); padding: 6px; cursor: pointer; display: grid; place-items: center; aspect-ratio: 1; }
+  .asset img { max-width: 100%; max-height: 44px; image-rendering: pixelated; }
+  .asset[aria-pressed=true] { outline: 3px solid var(--teal); outline-offset: -1px; background: #fff; }
+  .stage { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .frame { width: 100%; background: var(--plate); border-radius: 10px; padding: 16px; display: grid; place-items: center; overflow: hidden; }
+  .frame-inner { position: relative; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  iframe { border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; }
+  .diag { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .diag li { padding: 6px 10px; border-left: 3px solid var(--flag); background: #fff; margin-bottom: 4px; border-radius: 0 6px 6px 0; }
+  .diag li.ok { border-color: var(--teal); }
+  .diag code { font-size: 12px; color: var(--muted); }
+  .export { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .result { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: start; background: #fff; border-radius: 10px; padding: 12px; }
+  .result img { width: 100%; border: 1px solid var(--line); }
+  .result dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; }
+  .result dt { color: var(--muted); } .result dd { margin: 0; word-break: break-all; }
+  .note { color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } form { max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } .result { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Brand Studio</h1><small id="versions"></small></header>
+<main>
+  <form id="f" autocomplete="off">
+    <div class="row" style="margin-bottom:14px">
+      <label style="flex:1;margin:0"><span>Beispiel laden</span><select id="example"></select></label>
+      <label style="flex:1;margin:0"><span>Vorlage</span><select id="template"></select></label>
+    </div>
+    <fieldset><legend>Format</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="format" value="landscape" checked><span>Link-Karte 1200×627</span></label>
+        <label><input type="radio" name="format" value="portrait"><span>Feed 1080×1350</span></label>
+      </div>
+    </fieldset>
+    <label><span>Kicker <b class="count" data-for="kicker"></b></span><input type="text" id="kicker"></label>
+    <label><span>Titel <b class="count" data-for="headline"></b></span><input type="text" id="headline"></label>
+    <fieldset><legend>Untertitel <b class="count" data-for="subhead"></b></legend>
+      <div id="spans"></div>
+      <button type="button" id="addSpan">+ Abschnitt</button>
+    </fieldset>
+    <label><span>Fusszeile <b class="count" data-for="footer"></b></span><input type="text" id="footer"></label>
+    <label><span>Alt-Text <b class="count" data-for="alt"></b></span><textarea id="alt"></textarea></label>
+    <fieldset><legend>Hauptbild <small class="note">(1 Pixel-Figur oder 1–3 Piktogramme)</small></legend><div class="assets" id="hero" role="group" aria-label="Hauptbild"></div></fieldset>
+    <label><span>Eckfigur</span><select id="corner"><option value="">keine</option></select></label>
+    <label class="row" style="gap:6px"><input type="checkbox" id="sample"> <span style="margin:0">Als SAMPLE markieren (nicht freigegebene Fakten)</span></label>
+  </form>
+  <section class="stage" aria-live="polite">
+    <div class="frame" id="frame"><div class="frame-inner" id="inner"><iframe id="preview" title="Vorschau" sandbox="allow-same-origin"></iframe></div></div>
+    <ul class="diag" id="diag"></ul>
+    <div class="export">
+      <button class="primary" type="button" id="exportBtn">PNG exportieren (2×)</button>
+      <span class="note">Export rendert in Chromium wie CLI und MCP. Rendern ist nicht veröffentlichen.</span>
+    </div>
+    <div id="result"></div>
+  </section>
+</main>
+<script src="/check.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const FORMATS = { landscape: [1200, 627], portrait: [1080, 1350] };
+let kit, assets = [], brief = null, timer = null, seq = 0;
+const LIM = () => kit.limits.brief;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ brief: body }) } : {});
+  return r.json();
+}
+
+function spanRow(s = { text: '' }) {
+  const row = document.createElement('div'); row.className = 'span-row';
+  row.innerHTML = '<input type="text" aria-label="Abschnitt"><label><input type="checkbox"> betont</label><button type="button" aria-label="Abschnitt entfernen">×</button>';
+  row.querySelector('input[type=text]').value = s.text;
+  row.querySelector('input[type=checkbox]').checked = !!s.emphasis;
+  row.querySelector('button').onclick = () => { row.remove(); changed(); };
+  $('spans').append(row);
+}
+
+function load(b) {
+  brief = b;
+  document.querySelector(`input[name=format][value=${b.format}]`).checked = true;
+  for (const k of ['kicker', 'headline', 'footer', 'alt']) $(k).value = b[k] ?? '';
+  $('spans').innerHTML = ''; (b.subhead || []).forEach(spanRow);
+  $('corner').value = b.assets.corner || '';
+  $('sample').checked = !!b.sample;
+  for (const el of $('hero').children) el.setAttribute('aria-pressed', String(b.assets.hero.includes(el.dataset.id)));
+  changed();
+}
+
+function collect() {
+  const b = { ...brief };
+  b.format = document.querySelector('input[name=format]:checked').value;
+  for (const k of ['kicker', 'headline', 'footer', 'alt']) b[k] = $(k).value;
+  b.subhead = [...$('spans').children].map((r) => { const t = r.querySelector('input[type=text]').value, e = r.querySelector('input[type=checkbox]').checked; return e ? { text: t, emphasis: true } : { text: t }; }).filter((s) => s.text);
+  const hero = [...$('hero').children].filter((el) => el.getAttribute('aria-pressed') === 'true').map((el) => el.dataset.id);
+  b.assets = { hero, ...($('corner').value ? { corner: $('corner').value } : {}) };
+  if ($('sample').checked) b.sample = true; else delete b.sample;
+  delete b.scale;
+  return b;
+}
+
+function counts(b) {
+  const L = LIM(), n = { kicker: b.kicker.length, headline: b.headline.length, footer: b.footer.length, alt: b.alt.length, subhead: b.subhead.reduce((a, s) => a + s.text.length, 0) };
+  const max = { kicker: L.kicker, headline: L.headline, footer: L.footer, alt: L.alt, subhead: L.subheadTotal };
+  document.querySelectorAll('.count').forEach((el) => { const k = el.dataset.for; el.textContent = `${n[k]}/${max[k]}`; el.classList.toggle('over', n[k] > max[k]); });
+}
+
+function showDiag(list, okText) {
+  $('diag').innerHTML = '';
+  if (!list.length) { const li = document.createElement('li'); li.className = 'ok'; li.textContent = okText; $('diag').append(li); return; }
+  for (const d of list) { const li = document.createElement('li'); li.textContent = d.message + ' '; const c = document.createElement('code'); c.textContent = `${d.code}${d.path ? ' · ' + d.path : ''}`; li.append(c); $('diag').append(li); }
+}
+
+function fit() {
+  const [w, h] = FORMATS[collect().format];
+  const avail = $('frame').clientWidth - 32, maxH = window.innerHeight * 0.62;
+  const s = Math.min(avail / w, maxH / h, 1);
+  $('inner').style.width = `${w * s}px`; $('inner').style.height = `${h * s}px`;
+  const f = $('preview'); f.width = w; f.height = h; f.style.transform = `scale(${s})`;
+}
+
+function changed() { const b = collect(); counts(b); fit(); clearTimeout(timer); timer = setTimeout(() => preview(b), 200); }
+
+async function preview(b) {
+  const my = ++seq;
+  const r = await api('/api/preview', b);
+  if (my !== seq) return;
+  if (!r.ok) { showDiag(r.diagnostics, ''); $('exportBtn').disabled = true; return; }
+  $('exportBtn').disabled = false;
+  const f = $('preview');
+  f.onload = async () => {
+    const doc = f.contentDocument; if (!doc) return;
+    await doc.fonts.ready;
+    if (my !== seq) return;
+    const issues = window.BW_CHECK(doc).issues.map((i) => ({ ...i, severity: 'error' }));
+    showDiag(issues, 'Brief gültig, Layout passt. Bereit zum Export.');
+    $('exportBtn').disabled = issues.length > 0;
+  };
+  f.srcdoc = r.html;
+}
+
+async function exportPng() {
+  $('exportBtn').disabled = true; $('exportBtn').textContent = 'Rendere …';
+  try {
+    const r = await api('/api/render', collect());
+    if (!r.ok) { showDiag(r.diagnostics, ''); $('result').innerHTML = ''; return; }
+    const m = r.manifest, base = `/api/artifact/${r.renderId}`;
+    $('result').innerHTML = `<div class="result"><a href="${base}/png" target="_blank" rel="noopener"><img alt=""></a><div>
+      <p style="margin:0 0 8px"><a id="dl" href="${base}/png?download" download>PNG herunterladen</a> · <a href="${base}/manifest" target="_blank" rel="noopener">Manifest</a> · <a href="${base}/brief" target="_blank" rel="noopener">Brief</a></p>
+      <dl><dt>Render-ID</dt><dd></dd><dt>Grösse</dt><dd>${m.width}×${m.height}</dd><dt>SHA-256</dt><dd>${m.output.sha256}</dd><dt>Chromium</dt><dd></dd><dt>Läuft ab</dt><dd>${m.expiresAt}</dd><dt>Alt-Text</dt><dd></dd></dl></div></div>`;
+    const dd = $('result').querySelectorAll('dd');
+    dd[0].textContent = r.renderId; dd[3].textContent = m.browser.version; dd[5].textContent = m.alt;
+    const img = $('result').querySelector('img'); img.src = `${base}/png`; img.alt = m.alt;
+    showDiag(m.diagnostics, `Exportiert: ${m.width}×${m.height} PNG.`);
+  } finally { $('exportBtn').textContent = 'PNG exportieren (2×)'; $('exportBtn').disabled = false; }
+}
+
+(async () => {
+  [kit, assets] = await Promise.all([api('/api/kit'), api('/api/assets')]);
+  $('versions').textContent = `Renderer ${kit.versions.renderer} · Brief ${kit.versions.briefSchema} · Canon ${kit.canon.revision.slice(0, 7)}`;
+  const [examples, templates] = await Promise.all([api('/api/examples'), api('/api/templates')]);
+  for (const t of templates) $('template').append(new Option(`${t.title} v${t.version}`, t.id));
+  for (const e of examples) $('example').append(new Option(e, e));
+  for (const a of assets) {
+    if (a.roles.includes('hero')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'asset'; b.dataset.id = a.id; b.title = `${a.id}: ${a.title}`; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', a.id);
+      const img = new Image(); img.src = `/api/asset/${a.id}.svg`; img.alt = ''; if (a.rotate) img.style.transform = `rotate(${a.rotate}deg)`; b.append(img);
+      b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); changed(); };
+      $('hero').append(b);
+    }
+    if (a.roles.includes('corner')) $('corner').append(new Option(a.id, a.id));
+  }
+  $('example').value = 'trust-landscape';
+  $('example').onchange = async () => load(await api(`/api/example/${$('example').value}`));
+  $('f').addEventListener('input', changed);
+  $('addSpan').onclick = () => { spanRow(); changed(); };
+  $('exportBtn').onclick = exportPng;
+  window.addEventListener('resize', fit);
+  load(await api('/api/example/trust-landscape'));
+})();
+</script>
+</body>
+</html>

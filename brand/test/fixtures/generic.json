@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "bw.brief/1",
+  "templateId": "editorial-card",
+  "format": "landscape",
+  "scale": 1,
+  "theme": "cream",
+  "kicker": "Fixture",
+  "headline": "Any message, same grammar.",
+  "subhead": [{ "text": "Data in, " }, { "text": "brand-owned layout", "emphasis": true }, { "text": " out." }],
+  "footer": "Generic fixture · not for publication",
+  "assets": { "hero": ["picto.spark"], "corner": "trust.seller" },
+  "alt": "Test card with a spark pictogram and the Tonic Seller sticker."
+}
