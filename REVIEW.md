@@ -1,0 +1,4 @@
+[FIX] brand/src/kit.mjs:300 — A rejected forced import destroys the working kit. In a temporary registry a valid Harborline import followed by a replacement with an empty wordmark returned ok=false, registered=true, ready=false. Stage and validate by directory before replacing the registered pack.
+[FIX] brand/src/kit.mjs:341 — init returns the pack validator’s success even when its own preflight found undeclared fonts. Return those errors before copying files.
+[FIX] brand/mcp-server.mjs:52 — select_kit checks readiness without validating specimens or the root notice. A kit rejected by validate_kit can still become active.
+[FIX] brand/src/kit.mjs:330 — Generating a starter specimen throws when SVGs are directly in assets/ and assets/hero/ is absent. The unconditional directory read prevents the documented root fallback.
